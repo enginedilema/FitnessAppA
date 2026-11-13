@@ -20,9 +20,13 @@ import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.tooling.preview.PreviewScreenSizes
 import androidx.compose.ui.unit.dp
 import org.insbaixcamp.appfitnessa.model.WeightTracking
 import org.insbaixcamp.appfitnessa.tools.CalcularIMC
@@ -38,7 +42,7 @@ fun WeightTrackingScreen(
     val TAG = "WeightTrackingScreen"
     val weightTrackingList = remember { mutableStateListOf<WeightTracking>() }
     var pesNouText by remember { mutableStateOf(pesActual.toString()) }
-
+    var pesActual by remember { mutableStateOf(pesActual) }
     Column(Modifier.fillMaxWidth()) {
         Row(Modifier.padding(top = 16.dp)) {
             Card(
@@ -46,28 +50,56 @@ fun WeightTrackingScreen(
                     .weight(1f)
                     .padding(8.dp)
             ) {
-                Text("pes actual")
-                Text("$pesActual Kg")
+                Text(
+                    text = "pes actual",
+                    modifier = Modifier.fillMaxWidth(),
+                    textAlign = TextAlign.Center
+                )
+                Text(
+                    text = "$pesActual Kg",
+                    modifier = Modifier.fillMaxWidth(),
+                    textAlign = TextAlign.Center,
+                    fontWeight = FontWeight.Bold
+                )
             }
             Card(
                 Modifier
                     .weight(1f)
                     .padding(8.dp)
             ) {
-                Text("pes objectiu")
-                Text("$pesObjectiu Kg")
+                Text(
+                    text = "pes objectiu",
+                    modifier = Modifier.fillMaxWidth(),
+                    textAlign = TextAlign.Center
+                )
+                Text(
+                    text = "$pesObjectiu Kg",
+                    modifier = Modifier.fillMaxWidth(),
+                    textAlign = TextAlign.Center,
+                    fontWeight = FontWeight.Bold
+                )
             }
             Card(
                 Modifier
                     .weight(1f)
                     .padding(8.dp)
             ) {
-                Text("IMC")
+                Text(
+                    text = "IMC",
+                    modifier = Modifier.fillMaxWidth(),
+                    textAlign = TextAlign.Center
+                )
                 val imc = CalcularIMC.calcularIMC(pesActual, alçada)
-                Text(imc.toString())
+                Text(
+                    text = imc.toString(),
+                    modifier = Modifier.fillMaxWidth(),
+                    textAlign = TextAlign.Center,
+                    fontWeight = FontWeight.Bold
+                )
             }
         }
-        Text("Registra un nou pes")
+        Text("Registra un nou pes",                     fontWeight = FontWeight.Bold
+                ,modifier = Modifier.padding(start = 16.dp, top = 16.dp))
         OutlinedTextField(
             value = pesNouText,
             onValueChange = { pesNouText = it },
@@ -84,6 +116,8 @@ fun WeightTrackingScreen(
                     val data = System.currentTimeMillis()
                     val weightTracking = WeightTracking(data, pesDouble)
                     weightTrackingList.add( weightTracking)
+                    //actualitzo el pes
+                    pesActual = pesDouble
                     Log.i(TAG, "Object weightTracking: $weightTracking")
                     Log.i(TAG, "List weightTracking: $weightTrackingList")
                 }
@@ -108,7 +142,7 @@ fun WeightTrackingScreen(
             Modifier.padding(start = 16.dp, end = 16.dp, top = 32.dp, bottom = 16.dp)
         )
         LazyColumn(
-            modifier = Modifier
+            modifier = Modifier.padding(horizontal = 16.dp)
                 .fillMaxWidth()
                 .weight(1f)
         ) {
@@ -123,6 +157,7 @@ fun WeightTrackingScreen(
 }
 
 @Preview(showBackground = true)
+//@PreviewScreenSizes()
 @Composable
 fun WeightTrackingScreenPreview() {
     AppFitnessATheme {
