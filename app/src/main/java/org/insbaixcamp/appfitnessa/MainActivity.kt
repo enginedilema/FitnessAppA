@@ -1,5 +1,6 @@
 package org.insbaixcamp.appfitnessa
 
+import android.annotation.SuppressLint
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
@@ -25,10 +26,11 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.tooling.preview.Preview
 import org.insbaixcamp.appfitnessa.ui.screen.EditProfileScreen
+import org.insbaixcamp.appfitnessa.ui.screen.ExerciseScreen
 import org.insbaixcamp.appfitnessa.ui.screen.ProfileScreen
-import org.insbaixcamp.appfitnessa.ui.screen.RutineScreen
 import org.insbaixcamp.appfitnessa.ui.screen.WeightTrackingScreen
 import org.insbaixcamp.appfitnessa.ui.theme.AppFitnessATheme
+import org.insbaixcamp.appfitnessa.vm.ExerciseViewModel
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -48,6 +50,7 @@ enum class Screen(val label: String, val icon: ImageVector) {
     ROUTINE("Rutina", Icons.Default.FitnessCenter)
 }
 
+@SuppressLint("ViewModelConstructorInComposable")
 @Composable
 fun FitnessApp() {
     var currentScreen by remember { mutableStateOf(Screen.PROFILE) }
@@ -121,7 +124,8 @@ fun FitnessApp() {
                     )
                 }
                 Screen.ROUTINE -> {
-                    RutineScreen()
+
+                    ExerciseScreen()
                 }
             }
         }
