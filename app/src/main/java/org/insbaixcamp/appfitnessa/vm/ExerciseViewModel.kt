@@ -1,4 +1,5 @@
 package org.insbaixcamp.appfitnessa.vm
+import android.util.Log
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
@@ -44,6 +45,7 @@ class ExerciseViewModel : ViewModel() {
 
     // Demana la pàgina següent
     fun loadMore() {
+        Log.i("ExerciseViewModel", "loadMore")
         if (isLoading || !hasNextPage) return
 
         val cursor = nextCursor ?: return
