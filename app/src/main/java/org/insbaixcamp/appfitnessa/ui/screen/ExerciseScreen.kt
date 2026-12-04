@@ -72,7 +72,7 @@ fun ExerciseScreen(exerciseViewModel: ExerciseViewModel = viewModel()) {
 
 @Preview(showBackground = true)
 @Composable
-fun RutineScreenPreview() {
+fun ExercisesScreenPreview() {
     AppFitnessATheme {
         ExerciseScreen()
     }

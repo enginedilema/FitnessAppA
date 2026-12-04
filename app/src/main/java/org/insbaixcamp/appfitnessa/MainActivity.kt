@@ -9,6 +9,8 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.DirectionsRun
+import androidx.compose.material.icons.filled.EditCalendar
 import androidx.compose.material.icons.filled.FitnessCenter
 import androidx.compose.material.icons.filled.MonitorWeight
 import androidx.compose.material.icons.filled.Person
@@ -28,6 +30,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import org.insbaixcamp.appfitnessa.ui.screen.EditProfileScreen
 import org.insbaixcamp.appfitnessa.ui.screen.ExerciseScreen
 import org.insbaixcamp.appfitnessa.ui.screen.ProfileScreen
+import org.insbaixcamp.appfitnessa.ui.screen.RoutineScreen
 import org.insbaixcamp.appfitnessa.ui.screen.WeightTrackingScreen
 import org.insbaixcamp.appfitnessa.ui.theme.AppFitnessATheme
 import org.insbaixcamp.appfitnessa.vm.ExerciseViewModel
@@ -47,7 +50,8 @@ class MainActivity : ComponentActivity() {
 enum class Screen(val label: String, val icon: ImageVector) {
     PROFILE("Perfil", Icons.Default.Person),
     WEIGHT_TRACKING("Pes", Icons.Default.MonitorWeight),
-    ROUTINE("Rutina", Icons.Default.FitnessCenter)
+    EXERCISE("Exercicis", Icons.Default.FitnessCenter),
+    ROUTINE("Rutina", Icons.Default.EditCalendar)
 }
 
 @SuppressLint("ViewModelConstructorInComposable")
@@ -123,9 +127,13 @@ fun FitnessApp() {
                         alçada = alçada
                     )
                 }
-                Screen.ROUTINE -> {
+                Screen.EXERCISE -> {
 
                     ExerciseScreen()
+                }
+                Screen.ROUTINE -> {
+
+                    RoutineScreen()
                 }
             }
         }
