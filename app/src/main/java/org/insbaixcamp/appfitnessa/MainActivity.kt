@@ -29,9 +29,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.tooling.preview.Preview
-import com.google.firebase.Firebase
 import com.google.firebase.auth.FirebaseAuth
-import com.google.firebase.auth.auth
 import org.insbaixcamp.appfitnessa.ui.screen.EditProfileScreen
 import org.insbaixcamp.appfitnessa.ui.screen.ExerciseScreen
 import org.insbaixcamp.appfitnessa.ui.screen.ProfileScreen
@@ -48,7 +46,7 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         val TAG = "MainActivity"
 
-        auth = Firebase.auth
+        auth = FirebaseAuth.getInstance()
         auth.signInAnonymously()
             .addOnCompleteListener(this) { task ->
                 if (task.isSuccessful) {
