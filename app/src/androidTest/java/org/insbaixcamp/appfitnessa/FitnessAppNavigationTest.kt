@@ -1,6 +1,8 @@
 package org.insbaixcamp.appfitnessa
 
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.hasClickAction
+import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
@@ -29,18 +31,18 @@ class FitnessAppNavigationTest {
         composeTestRule.onNodeWithText("laia.soler@exemple.com").assertIsDisplayed()
 
         // Navegar a Pes
-        composeTestRule.onNodeWithText("Pes").performClick()
+        composeTestRule.onNode(hasText("Pes") and hasClickAction()).performClick()
         composeTestRule.onNodeWithText("Registra un nou pes").assertIsDisplayed()
         composeTestRule.onNodeWithText("pes actual").assertIsDisplayed()
 
         // Navegar a Exercicis
-        composeTestRule.onNodeWithText("Exercicis").performClick()
+        composeTestRule.onNode(hasText("Exercicis") and hasClickAction()).performClick()
 
         // Navegar a Rutina
-        composeTestRule.onNodeWithText("Rutina").performClick()
+        composeTestRule.onNode(hasText("Rutina") and hasClickAction()).performClick()
 
         // Tornar a Perfil
-        composeTestRule.onNodeWithText("Perfil").performClick()
+        composeTestRule.onNode(hasText("Perfil") and hasClickAction()).performClick()
         composeTestRule.onNodeWithText("Laia Soler").assertIsDisplayed()
     }
 }
