@@ -24,6 +24,16 @@ jobs:
           distribution: 'temurin'
           cache: gradle
 
+      - name: Generar configuració Firebase
+        env:
+          GOOGLE_SERVICES_JSON: ${{ secrets.GOOGLE_SERVICES_JSON }}
+        run: |
+          if [ -z "$GOOGLE_SERVICES_JSON" ]; then
+            echo "Error: falta el secret GOOGLE_SERVICES_JSON"
+            exit 1
+          fi
+          printf '%s' "$GOOGLE_SERVICES_JSON" > app/google-services.json
+
       - name: Assignar permisos a Gradle
         run: chmod +x gradlew
 
@@ -46,6 +56,16 @@ jobs:
           java-version: '17'
           distribution: 'temurin'
           cache: gradle
+
+      - name: Generar configuració Firebase
+        env:
+          GOOGLE_SERVICES_JSON: ${{ secrets.GOOGLE_SERVICES_JSON }}
+        run: |
+          if [ -z "$GOOGLE_SERVICES_JSON" ]; then
+            echo "Error: falta el secret GOOGLE_SERVICES_JSON"
+            exit 1
+          fi
+          printf '%s' "$GOOGLE_SERVICES_JSON" > app/google-services.json
 
       - name: Assignar permisos a Gradle
         run: chmod +x gradlew
@@ -95,6 +115,16 @@ jobs:
           distribution: 'temurin'
           cache: gradle
 
+      - name: Generar configuració Firebase
+        env:
+          GOOGLE_SERVICES_JSON: ${{ secrets.GOOGLE_SERVICES_JSON }}
+        run: |
+          if [ -z "$GOOGLE_SERVICES_JSON" ]; then
+            echo "Error: falta el secret GOOGLE_SERVICES_JSON"
+            exit 1
+          fi
+          printf '%s' "$GOOGLE_SERVICES_JSON" > app/google-services.json
+
       - name: Assignar permisos a Gradle
         run: chmod +x gradlew
 
@@ -124,6 +154,9 @@ jobs:
             app/build/outputs/androidTest-results/
           retention-days: 15
 
+
+  # JOB 4: GENERAR APK DEBUG
+
   build-apk:
     name: Generar APK Debug
     runs-on: ubuntu-latest
@@ -139,6 +172,16 @@ jobs:
           java-version: '17'
           distribution: 'temurin'
           cache: gradle
+
+      - name: Generar configuració Firebase
+        env:
+          GOOGLE_SERVICES_JSON: ${{ secrets.GOOGLE_SERVICES_JSON }}
+        run: |
+          if [ -z "$GOOGLE_SERVICES_JSON" ]; then
+            echo "Error: falta el secret GOOGLE_SERVICES_JSON"
+            exit 1
+          fi
+          printf '%s' "$GOOGLE_SERVICES_JSON" > app/google-services.json
 
       - name: Assignar permisos a Gradle
         run: chmod +x gradlew
