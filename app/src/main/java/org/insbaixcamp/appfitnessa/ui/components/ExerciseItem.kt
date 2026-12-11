@@ -20,9 +20,11 @@ import org.insbaixcamp.appfitnessa.R
 import org.insbaixcamp.appfitnessa.model.Exercise
 import java.util.Locale
 import java.util.Locale.getDefault
+import androidx.compose.ui.platform.LocalLocale
 
 @Composable
 fun ExerciseItem(exercise: Exercise) {
+    val locale = LocalLocale.current.platformLocale
     Card(Modifier
         .fillMaxWidth()
         .padding(horizontal = 16.dp, vertical = 4.dp)) {
@@ -41,9 +43,11 @@ fun ExerciseItem(exercise: Exercise) {
             Column(modifier = Modifier.padding(horizontal = 8.dp)) {
                 Text(
                     text = exercise.name.replaceFirstChar {
-                        if (it.isLowerCase()) it.titlecase(
-                            getDefault()
-                        ) else it.toString()
+                        if (it.isLowerCase()) {
+                            it.titlecase(locale)
+                        } else {
+                            it.toString()
+                        }
                     },
                     fontSize = 16.sp,
                     fontStyle = FontStyle.Italic,
@@ -61,11 +65,13 @@ fun ExerciseItem(exercise: Exercise) {
 fun ExerciseItemPreview() {
     val exercise = Exercise(
         exerciseId = "1",
-        name = "Pull-ups", gifUrl = "https://lorem.com/400/400",
-        bodyParts = TODO(),
-        equipments = TODO(),
-        targetMuscles = TODO(),
-        instructions = TODO()
+        name = "pull-ups",
+        gifUrl = "",
+        bodyParts = listOf("Back"),
+        equipments = listOf("Pull-up bar"),
+        targetMuscles = listOf("Lats"),
+        instructions = listOf("Pull your body upwards")
     )
+
     ExerciseItem(exercise)
 }
