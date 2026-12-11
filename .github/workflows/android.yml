@@ -1,4 +1,3 @@
-
 name: Android CI
 
 on:
@@ -48,3 +47,24 @@ jobs:
 
       - name: Executar Android Lint
         run: ./gradlew :app:lintDebug
+
+      - name: Mostrar errors, warnings i hints
+        if: always()
+        run: |
+          REPORT="app/build/intermediates/lint_intermediate_text_report/debug/lintReportDebug/lint-results-debug.txt"
+
+          if [ -f "$REPORT" ]; then
+            cat "$REPORT"
+          else
+            echo "No s'ha generat l'informe de Lint"
+          fi
+
+      - name: Desar informes Android Lint
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: android-lint-report
+          path: |
+            app/build/reports/lint-results-debug.*
+            app/build/intermediates/lint_intermediate_text_report/debug/lintReportDebug/lint-results-debug.txt
+          retention-days: 15
