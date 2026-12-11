@@ -1,3 +1,4 @@
+
 name: Android CI
 
 on:
@@ -7,20 +8,43 @@ on:
     branches: [ "master" ]
 
 jobs:
-  build:
 
+  unit-tests:
+    name: Proves unitàries
     runs-on: ubuntu-latest
 
     steps:
-    - uses: actions/checkout@v6
-    - name: set up JDK 11
-      uses: actions/setup-java@v5
-      with:
-        java-version: '11'
-        distribution: 'temurin'
-        cache: gradle
+      - uses: actions/checkout@v6
 
-    - name: Grant execute permission for gradlew
-      run: chmod +x gradlew
-    - name: Executar proves unitàries
-      run: ./gradlew :app:testDebugUnitTest
+      - name: Configurar JDK 11
+        uses: actions/setup-java@v5
+        with:
+          java-version: '11'
+          distribution: 'temurin'
+          cache: gradle
+
+      - name: Assignar permisos a Gradle
+        run: chmod +x gradlew
+
+      - name: Executar proves unitàries
+        run: ./gradlew :app:testDebugUnitTest
+
+  android-lint:
+    name: Android Lint
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: Configurar JDK 11
+        uses: actions/setup-java@v5
+        with:
+          java-version: '11'
+          distribution: 'temurin'
+          cache: gradle
+
+      - name: Assignar permisos a Gradle
+        run: chmod +x gradlew
+
+      - name: Executar Android Lint
+        run: ./gradlew :app:lintDebug
